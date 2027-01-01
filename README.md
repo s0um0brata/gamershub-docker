@@ -1,55 +1,75 @@
-# GamersHub – Docker Setup
+# GamersHub – Full-Stack PC Game Store
 
-GamersHub is a full-stack PC Game Store built with React, Node.js, Express, and MongoDB.
+GamersHub is a full-stack PC Game Store built using React, Node.js, Express, and MongoDB.
 
-This repository contains the Docker Compose configuration required to run the frontend and backend together.
+This repository contains the Docker Compose configuration to build and run the frontend and backend together.
+
+## GitHub Repositories
+
+| Component | Repository                                       |
+| --------- | ------------------------------------------------ |
+| Frontend  | https://github.com/s0um0brata/gamershub-frontend |
+| Backend   | https://github.com/s0um0brata/gamershub-backend  |
+| Docker    | https://github.com/s0um0brata/gamershub-docker   |
 
 ## Tech Stack
 
-- **Frontend:** React.js, Vite, Redux Toolkit
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB Atlas
-- **Frontend Server:** Nginx
-- **Containerization:** Docker and Docker Compose
-
-## Project Structure
-
-The following three repositories must be cloned into the same parent directory:
-
-```text
-GamersHub/
-├── gamershub-frontend/
-├── gamershub-backend/
-└── GamersHub-Docker/
-    └── docker-compose.yml
-```
+- Frontend: React.js, Vite, Redux Toolkit
+- Backend: Node.js, Express.js
+- Database: MongoDB Atlas
+- Image Storage: Cloudinary
+- Authentication: JWT and Google OAuth
+- Payments: Stripe
+- Frontend Server: Nginx
+- Containerization: Docker and Docker Compose
 
 ## Prerequisites
 
-Install the following:
+Install:
 
-- Docker Desktop
 - Git
+- Docker Desktop
 
-Docker Desktop includes Docker Compose.
+Docker Compose is included with Docker Desktop.
 
-## Setup Instructions
+## Installation
 
-### 1. Clone the repositories
+### 1. Create a project directory
 
-Clone the frontend, backend, and Docker configuration repositories into the same parent directory.
-
-### 2. Configure environment variables
-
-Create the backend Docker environment file:
-
-```text
-gamershub-backend/.env.docker
+```bash
+mkdir GamersHub
+cd GamersHub
 ```
 
-Configure the required MongoDB, JWT, Cloudinary, email, Stripe, and Google authentication environment variables.
+### 2. Clone all three repositories
 
-Use the appropriate local frontend and backend URLs:
+```bash
+git clone https://github.com/s0um0brata/gamershub-frontend.git
+
+git clone https://github.com/s0um0brata/gamershub-backend.git
+
+git clone https://github.com/s0um0brata/gamershub-docker.git
+```
+
+### 3. Configure backend environment variables
+
+Navigate to the backend directory and create your environment file using the example:
+
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.docker.example .env.docker
+```
+
+Linux/macOS:
+
+```bash
+cp .env.docker.example .env.docker
+```
+
+Update `.env.docker` with your own credentials for MongoDB, JWT, Cloudinary, Brevo SMTP, Stripe, and Google authentication.
+
+Configure local URLs:
 
 ```env
 PORT=5000
@@ -58,26 +78,30 @@ FRONTEND_URL=http://localhost:5173
 BACKEND_URL=http://localhost:5000
 ```
 
-Never commit real credentials or API secrets to GitHub.
+Never commit your actual environment file or credentials.
 
-### 3. Start the application
+### 4. Start GamersHub
 
-Open a terminal inside `GamersHub-Docker` and run:
+Navigate to the Docker repository:
+
+```bash
+cd ../gamershub-docker
+```
+
+Build and start both services:
 
 ```bash
 docker compose up -d --build
 ```
 
-Docker Compose will build and start both services.
+### 5. Access the application
 
-## Access the Application
-
-| Service | URL |
-|---|---|
+| Service  | URL                   |
+| -------- | --------------------- |
 | Frontend | http://localhost:5173 |
-| Backend | http://localhost:5000 |
+| Backend  | http://localhost:5000 |
 
-## Useful Docker Commands
+## Docker Commands
 
 Check running containers:
 
@@ -85,7 +109,7 @@ Check running containers:
 docker compose ps
 ```
 
-View application logs:
+View logs:
 
 ```bash
 docker compose logs -f
@@ -103,9 +127,30 @@ Rebuild and restart:
 docker compose up -d --build
 ```
 
-## Notes
+## Project Structure
 
-- MongoDB Atlas and other external services must be configured separately.
-- Environment variables must be supplied before starting the application.
-- The frontend and backend are built into separate Docker images.
-- Docker Compose manages both containers and their shared network.
+```text
+GamersHub/
+├── gamershub-frontend/
+│   ├── Dockerfile
+│   ├── nginx.conf
+│   └── src/
+│
+├── gamershub-backend/
+│   ├── Dockerfile
+│   ├── .env.docker.example
+│   └── src/
+│
+└── gamershub-docker/
+    ├── docker-compose.yml
+    ├── README.md
+    └── .gitignore
+```
+
+## Important Notes
+
+- MongoDB Atlas and external services must be configured separately.
+- The backend requires a valid `.env.docker` file.
+- Both services are built into separate Docker images.
+- Docker Compose manages containers, ports, and networking.
+- The three repositories must remain siblings in the same parent directory for the relative build paths to work.

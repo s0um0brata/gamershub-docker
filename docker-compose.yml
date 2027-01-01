@@ -3,7 +3,6 @@ services:
     build:
       context: ../gamershub-backend
       dockerfile: Dockerfile
-    container_name: gamershub-backend-container
     env_file:
       - ../gamershub-backend/.env.docker
     ports:
@@ -14,7 +13,6 @@ services:
     build:
       context: ../gamershub-frontend
       dockerfile: Dockerfile
-    container_name: gamershub-frontend-container
     ports:
       - "5173:80"
     depends_on:

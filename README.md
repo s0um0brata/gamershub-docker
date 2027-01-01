@@ -80,7 +80,37 @@ BACKEND_URL=http://localhost:5000
 
 Never commit your actual environment file or credentials.
 
-### 4. Start GamersHub
+### 4. Configure frontend environment variables
+
+Navigate to the frontend directory:
+
+Windows PowerShell:
+
+```powershell
+cd ../gamershub-frontend
+Copy-Item .env.example .env
+```
+
+Linux/macOS:
+
+```bash
+cd ../gamershub-frontend
+cp .env.example .env
+```
+
+The `.env` file configures the frontend API endpoint:
+
+```env
+VITE_API_BASE_URL=http://localhost:5000/api/v1
+```
+
+Return to the Docker repository before starting the application:
+
+```bash
+cd ../gamershub-docker
+```
+
+### 5. Start GamersHub
 
 Navigate to the Docker repository:
 
@@ -94,7 +124,7 @@ Build and start both services:
 docker compose up -d --build
 ```
 
-### 5. Access the application
+### 6. Access the application
 
 | Service  | URL                   |
 | -------- | --------------------- |

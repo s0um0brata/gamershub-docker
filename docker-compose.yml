@@ -1,0 +1,22 @@
+services:
+  backend:
+    build:
+      context: ../gamershub-backend
+      dockerfile: Dockerfile
+    container_name: gamershub-backend-container
+    env_file:
+      - ../gamershub-backend/.env.docker
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ../gamershub-frontend
+      dockerfile: Dockerfile
+    container_name: gamershub-frontend-container
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

@@ -1,18 +1,14 @@
 services:
   backend:
-    build:
-      context: ../gamershub-backend
-      dockerfile: Dockerfile
+    image: chandadeep/gamershub-backend:latest
     env_file:
-      - ../gamershub-backend/.env.docker
+      - .env.docker
     ports:
       - "5000:5000"
     restart: unless-stopped
 
   frontend:
-    build:
-      context: ../gamershub-frontend
-      dockerfile: Dockerfile
+    image: chandadeep/gamershub-frontend:latest
     ports:
       - "5173:80"
     depends_on:

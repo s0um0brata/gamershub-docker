@@ -2,15 +2,22 @@
 
 GamersHub is a full-stack PC Game Store built using React, Node.js, Express, and MongoDB.
 
-This repository contains the Docker Compose configuration to build and run the frontend and backend together.
+This repository contains the Docker Compose configuration to run the frontend and backend using pre-built Docker images published on Docker Hub.
+
+## Docker Hub Images
+
+| Component | Docker Image |
+|---|---|
+| Frontend | `chandadeep/gamershub-frontend:latest` |
+| Backend | `chandadeep/gamershub-backend:latest` |
 
 ## GitHub Repositories
 
-| Component | Repository                                       |
-| --------- | ------------------------------------------------ |
-| Frontend  | https://github.com/s0um0brata/gamershub-frontend |
-| Backend   | https://github.com/s0um0brata/gamershub-backend  |
-| Docker    | https://github.com/s0um0brata/gamershub-docker   |
+| Component | Repository |
+|---|---|
+| Frontend | https://github.com/s0um0brata/gamershub-frontend |
+| Backend | https://github.com/s0um0brata/gamershub-backend |
+| Docker | https://github.com/s0um0brata/gamershub-docker |
 
 ## Tech Stack
 
@@ -34,26 +41,16 @@ Docker Compose is included with Docker Desktop.
 
 ## Installation
 
-### 1. Create a project directory
+### 1. Clone the Docker repository
 
 ```bash
-mkdir GamersHub
-cd GamersHub
-```
-
-### 2. Clone all three repositories
-
-```bash
-git clone https://github.com/s0um0brata/gamershub-frontend.git
-
-git clone https://github.com/s0um0brata/gamershub-backend.git
-
 git clone https://github.com/s0um0brata/gamershub-docker.git
+cd gamershub-docker
 ```
 
-### 3. Configure backend environment variables
+### 2. Configure backend environment variables
 
-Navigate to the backend directory and create your environment file using the example:
+Create the backend environment file from the provided example:
 
 Windows PowerShell:
 
@@ -67,9 +64,16 @@ Linux/macOS:
 cp .env.docker.example .env.docker
 ```
 
-Update `.env.docker` with your own credentials for MongoDB, JWT, Cloudinary, Brevo SMTP, Stripe, and Google authentication.
+Update `.env.docker` with your own credentials for:
 
-Configure local URLs:
+- MongoDB Atlas
+- JWT authentication
+- Cloudinary
+- Brevo SMTP
+- Stripe
+- Google OAuth
+
+Configure the local application URLs:
 
 ```env
 PORT=5000
@@ -80,56 +84,24 @@ BACKEND_URL=http://localhost:5000
 
 Never commit your actual environment file or credentials.
 
-### 4. Configure frontend environment variables
+### 3. Start GamersHub
 
-Navigate to the frontend directory:
-
-Windows PowerShell:
-
-```powershell
-cd ../gamershub-frontend
-Copy-Item .env.example .env
-```
-
-Linux/macOS:
+Run:
 
 ```bash
-cd ../gamershub-frontend
-cp .env.example .env
+docker compose up -d
 ```
 
-The `.env` file configures the frontend API endpoint:
+Docker Compose automatically pulls the published frontend and backend images from Docker Hub and starts both services.
 
-```env
-VITE_API_BASE_URL=http://localhost:5000/api/v1
-```
+No local Node.js or npm installation is required.
 
-Return to the Docker repository before starting the application:
+### 4. Access the application
 
-```bash
-cd ../gamershub-docker
-```
-
-### 5. Start GamersHub
-
-Navigate to the Docker repository:
-
-```bash
-cd ../gamershub-docker
-```
-
-Build and start both services:
-
-```bash
-docker compose up -d --build
-```
-
-### 6. Access the application
-
-| Service  | URL                   |
-| -------- | --------------------- |
+| Service | URL |
+|---|---|
 | Frontend | http://localhost:5173 |
-| Backend  | http://localhost:5000 |
+| Backend | http://localhost:5000 |
 
 ## Docker Commands
 
@@ -145,42 +117,55 @@ View logs:
 docker compose logs -f
 ```
 
+View backend logs:
+
+```bash
+docker compose logs -f backend
+```
+
+View frontend logs:
+
+```bash
+docker compose logs -f frontend
+```
+
 Stop the application:
 
 ```bash
 docker compose down
 ```
 
-Rebuild and restart:
+Restart the application:
 
 ```bash
-docker compose up -d --build
+docker compose restart
+```
+
+Pull the latest published images and recreate containers:
+
+```bash
+docker compose pull
+docker compose up -d
 ```
 
 ## Project Structure
 
 ```text
-GamersHub/
-├── gamershub-frontend/
-│   ├── Dockerfile
-│   ├── nginx.conf
-│   └── src/
-│
-├── gamershub-backend/
-│   ├── Dockerfile
-│   ├── .env.docker.example
-│   └── src/
-│
-└── gamershub-docker/
-    ├── docker-compose.yml
-    ├── README.md
-    └── .gitignore
+gamershub-docker/
+├── docker-compose.yml
+├── .env.docker.example
+├── README.md
+└── .gitignore
 ```
 
 ## Important Notes
 
-- MongoDB Atlas and external services must be configured separately.
-- The backend requires a valid `.env.docker` file.
-- Both services are built into separate Docker images.
-- Docker Compose manages containers, ports, and networking.
-- The three repositories must remain siblings in the same parent directory for the relative build paths to work.
+- MongoDB Atlas and other external services must be configured separately.
+- A valid `.env.docker` file is required for the backend.
+- The frontend and backend run as separate Docker containers.
+- Docker Compose manages containers, networking, and port mappings.
+- The frontend is available on port `5173`.
+- The backend is available on port `5000`.
+- Docker images are pulled directly from Docker Hub.
+- The frontend and backend source repositories are not required to run the published images.
+- For application source code and development, visit the respective frontend and backend GitHub repositories.
